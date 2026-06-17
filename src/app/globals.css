@@ -1,0 +1,47 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --primary: 199 89% 48%;
+  --primary-foreground: 210 40% 98%;
+  --muted: 210 40% 95%;
+  --muted-foreground: 215 16% 35%;
+  --radius: 14px;
+}
+
+.dark {
+  --background: 222 47% 9%;
+  --foreground: 210 40% 98%;
+  --card: 222 45% 13%;
+  --card-foreground: 210 40% 98%;
+  --primary: 188 94% 43%;
+  --primary-foreground: 222 47% 11%;
+  --muted: 223 30% 18%;
+  --muted-foreground: 215 20% 72%;
+}
+
+* {
+  @apply border-slate-200 dark:border-slate-700/80;
+}
+
+body {
+  font-family: "Cairo", "Inter", system-ui, sans-serif;
+  background-image: radial-gradient(ellipse at top, hsl(199 89% 48% / 0.06), transparent 50%);
+}
+
+.dark body {
+  background-image: radial-gradient(ellipse at top, hsl(188 94% 43% / 0.08), transparent 55%);
+}
+
+@layer utilities {
+  .glass-card {
+    @apply rounded-2xl border border-white/20 bg-card/80 shadow-lg backdrop-blur-sm dark:border-white/5;
+  }
+}
